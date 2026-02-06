@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Ultra Dark Premium Theme */
+  --color-bg: 240 10% 3%;
+  /* #07070a Deepest Black/Blue */
+  --color-surface: 240 5% 8%;
+  /* #131316 slightly lighter */
+
+  /* Vibrant Neons */
+  --color-primary: 260 100% 65%;
+  /* #8a4fff Electric Purple */
+  --color-secondary: 190 100% 50%;
+  /* #00d9ff Cyber Cyan */
+  --color-accent: 330 100% 60%;
+  /* #ff3399 Hot Pink */
+
+  /* Typography */
+  --color-text: 0 0% 100%;
+  --color-text-muted: 240 5% 65%;
+
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: 24px;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-text font-sans antialiased overflow-x-hidden min-h-screen;
+    background-image:
+      radial-gradient(circle at 15% 50%, rgba(138, 79, 255, 0.08), transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(0, 217, 255, 0.08), transparent 25%);
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/[0.08] rounded-2xl shadow-xl;
+  }
+
+  .glass-button {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-300 bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.05] hover:border-white/[0.2] active:scale-95;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-accent to-secondary;
+  }
+}
+
+@layer utilities {
+  .glow-sm {
+    box-shadow: 0 0 15px -3px theme('colors.primary');
+  }
+}
